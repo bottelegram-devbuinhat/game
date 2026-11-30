@@ -28,6 +28,8 @@ STYLE = ("photorealistic AAA game environment concept, first-person eye-level wi
 
 
 def prompt_for(item: dict) -> str:
+    if item["bg_mode"] == "pure_white_border":
+        return ("isolated single object cutout on a seamless pure white #FFFFFF studio background, no road, no street, no sky, no ground beyond a small base, no horizon, " + item["prompt"])[:2000]
     p = item["prompt"]
     p = p.split("flat studio lighting")[0]
     p = re.sub(r"3D game asset, ", "", p)
@@ -50,10 +52,15 @@ def main() -> int:
         except urllib.error.HTTPError as e:
             print(iid, "HTTP", e.code, e.read()[:200]); return 1
         w, h = im.size
-        ch = w // 2
+        tw, th = it["width"], it["height"]
+        ch = int(round(w * th / tw))
         top = (h - ch) // 2
-        im = im.crop((0, top, w, top + ch)).resize((2048, 1024), Image.Resampling.LANCZOS)
+        im = im.crop((0, top, w, top + ch)).resize((tw, th), Image.Resampling.LANCZOS)
         im = im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=2))
+        if it["bg_mode"] == "pure_white_border":
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from process_step_renders import normalize_connected_border_white
+            im = normalize_connected_border_white(im, 242, 6)
         out = ROOT / "renders" / f"buoc_0{it['step']}" / it["output_filename"]
         im.save(out, "WEBP", lossless=True, quality=100, method=4)
         print(iid, it["title"], "->", out.name, (w, h))
