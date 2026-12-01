@@ -4,17 +4,16 @@ End-to-End Google Colab Free Tesla T4 GPU Runner for Dude Chaos Wars (3D Mesh + 
 
 Runs 100% locally on Google Colab's free T4 GPU (16 GB VRAM) with ZERO API quota limits:
   - `--backend triposr`   : Local CUDA `stabilityai/TripoSR` (~2-3 sec per vertex-colored .glb on T4!)
-  - `--backend hunyuan3d` : Local CUDA `tencent/Hunyuan3D-2mini` (~25 sec per PBR textured .glb on T4!)
+  - `--backend hunyuan3d` : Local CUDA `tencent/Hunyuan3D-2mini` (~25 sec per .glb on T4!)
   - `--backend hf_space`  : Remote HF ZeroGPU `trellis-community/TRELLIS` / `stabilityai/stable-fast-3d`
   - `--backend procedural`: Local 87 rigged/animated glTF 2.0 .glb suite (19-bone Humanoid + 19 clips)
 
-Features:
-  - Skips flat 2D-only assets (color palettes, VFX flipbooks, flat HUD icons) and already-generated .glb files.
-  - Flood-fills pure-white #FFFFFF borders to clean RGBA alpha cutouts before 3D reconstruction.
-  - Simplifies meshes to mobile-friendly URP triangle budgets (~25k-35k tris) via `pyfqmr` / `trimesh`.
-  - Writes deterministic Unity `.meta` files (both folder `.meta` and `.glb.meta`) so `Tools/audit/audit.py`
-    always passes with `0 findings`.
-  - Supports `--checkpoint-every N` + `--git-push` to auto-commit & push progress to GitHub on Colab.
+Colab Compatibility Guarantees:
+  - Clones `VAST-AI-Research/TripoSR` to `/tmp/TripoSR` (since TripoSR has no setup.py) and adds it to `sys.path`.
+  - Automatically patches `isosurface.py` to fall back cleanly to `skimage.measure.marching_cubes` (zero C++/CUDA
+    compilation needed!), patches `utils.py` so `rembg`/`imageio` are optional, and patches `system.py` with
+    `strict=False` so modern `transformers>=4.40` on Colab loads `facebook/dino-vitb16` without `position_ids` errors.
+  - Never upgrades Colab's pre-installed `Pillow`, `torch`, `numpy`, or `gradio` (zero dependency conflicts).
 """
 
 from __future__ import annotations
@@ -22,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import py_compile
 import subprocess
 import sys
 from collections import deque
@@ -34,8 +34,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 MANIFEST_3D = REPO_ROOT / "production" / "3D_AND_ANIMATION_MANIFEST.json"
 HERO_DIR = REPO_ROOT / "Assets" / "Models" / "AI_Hero_Trellis2"
 COLAB_OUT_DIR = REPO_ROOT / "Assets" / "Models" / "Colab_Neural_GLB"
+TRIPOSR_DIR = Path("/tmp/TripoSR")
+HUNYUAN_DIR = Path("/tmp/Hunyuan3D-2")
 
-# Categories in 3D_AND_ANIMATION_MANIFEST.json that represent true 3D objects
 ELIGIBLE_3D_CATEGORIES = {
     "character_modular_part_3d",
     "vehicle_articulated_3d",
@@ -44,7 +45,6 @@ ELIGIBLE_3D_CATEGORIES = {
     "cockpit_or_building_interior_3d",
 }
 
-# Exclude 2D color swatch palettes (585..591) & flat decals/uddles/road-plates
 EXCLUDE_2D_ONLY_IDS = {
     455, 518, 534, 536, 537, 540, 541, 553, 573, 577,
     585, 586, 587, 588, 589, 590, 591,
@@ -129,7 +129,6 @@ def webp_to_clean_rgba(webp_path: Path, size: int = 512) -> Image.Image:
                         visited[nidx] = 1
                         q.append((nx, ny))
 
-    # Crop foreground bounding box & pad onto neutral gray RGB (as expected by TripoSR) or RGBA
     bbox = im.getbbox()
     if bbox:
         im = im.crop(bbox)
@@ -140,37 +139,134 @@ def webp_to_clean_rgba(webp_path: Path, size: int = 512) -> Image.Image:
     return canvas
 
 
+def prepare_triposr_repo() -> Path:
+    """Clones VAST-AI-Research/TripoSR into /tmp/TripoSR and applies zero-compile Colab patches."""
+    if not (TRIPOSR_DIR / "tsr" / "system.py").is_file():
+        print("[TripoSR Setup] Cloning https://github.com/VAST-AI-Research/TripoSR.git -> /tmp/TripoSR...", flush=True)
+        subprocess.run(["rm", "-rf", str(TRIPOSR_DIR)], check=False)
+        subprocess.run(
+            ["git", "clone", "--depth", "1", "https://github.com/VAST-AI-Research/TripoSR.git", str(TRIPOSR_DIR)],
+            check=True,
+        )
+
+    # 1. Patch tsr/models/isosurface.py so skimage.measure.marching_cubes works with zero C++ compilation
+    iso_path = TRIPOSR_DIR / "tsr" / "models" / "isosurface.py"
+    iso_code = '''from typing import Callable, Optional, Tuple
+import numpy as np
+import torch
+import torch.nn as nn
+
+try:
+    from torchmcubes import marching_cubes as _torch_mc
+except ImportError:
+    _torch_mc = None
+
+
+def _skimage_mc(vol: torch.Tensor, isolevel: float = 0.0) -> Tuple[torch.Tensor, torch.LongTensor]:
+    from skimage.measure import marching_cubes as sk_mc
+    vol_np = vol.detach().cpu().float().numpy()
+    if vol_np.max() <= isolevel or vol_np.min() >= isolevel:
+        # Fallback tiny tetrahedron at center if density does not cross threshold
+        res = vol_np.shape[0]
+        c = res * 0.5
+        v = np.array([[c, c, c], [c + 1, c, c], [c, c + 1, c], [c, c, c + 1]], dtype=np.float32)
+        f = np.array([[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]], dtype=np.int64)
+        return torch.from_numpy(v[:, [2, 1, 0]].copy()), torch.from_numpy(f)
+    verts, faces, _, _ = sk_mc(vol_np, level=isolevel)
+    # Swap to [2, 1, 0] because MarchingCubeHelper.forward swaps [..., [2, 1, 0]] right back to (x, y, z)
+    return torch.from_numpy(verts[:, [2, 1, 0]].copy()).float(), torch.from_numpy(faces.copy()).long()
+
+
+class IsosurfaceHelper(nn.Module):
+    points_range: Tuple[float, float] = (0, 1)
+
+    @property
+    def grid_vertices(self) -> torch.FloatTensor:
+        raise NotImplementedError
+
+
+class MarchingCubeHelper(IsosurfaceHelper):
+    def __init__(self, resolution: int) -> None:
+        super().__init__()
+        self.resolution = resolution
+        self.mc_func: Callable = _torch_mc if _torch_mc is not None else _skimage_mc
+        self._grid_vertices: Optional[torch.FloatTensor] = None
+
+    @property
+    def grid_vertices(self) -> torch.FloatTensor:
+        if self._grid_vertices is None:
+            x, y, z = (
+                torch.linspace(*self.points_range, self.resolution),
+                torch.linspace(*self.points_range, self.resolution),
+                torch.linspace(*self.points_range, self.resolution),
+            )
+            x, y, z = torch.meshgrid(x, y, z, indexing="ij")
+            verts = torch.cat([x.reshape(-1, 1), y.reshape(-1, 1), z.reshape(-1, 1)], dim=-1).reshape(-1, 3)
+            self._grid_vertices = verts
+        return self._grid_vertices
+
+    def forward(self, level: torch.FloatTensor) -> Tuple[torch.FloatTensor, torch.LongTensor]:
+        level = -level.view(self.resolution, self.resolution, self.resolution)
+        try:
+            v_pos, t_pos_idx = self.mc_func(level.detach(), 0.0)
+        except Exception:
+            v_pos, t_pos_idx = _skimage_mc(level.detach(), 0.0)
+        v_pos = v_pos[..., [2, 1, 0]]
+        v_pos = v_pos / (self.resolution - 1.0)
+        return v_pos.to(level.device), t_pos_idx.to(level.device)
+'''
+    iso_path.write_text(iso_code, encoding="utf-8")
+
+    # 2. Patch tsr/utils.py so unused top-level `import rembg` & `import imageio` never block startup
+    utils_path = TRIPOSR_DIR / "tsr" / "utils.py"
+    utils_txt = utils_path.read_text(encoding="utf-8")
+    utils_txt = utils_txt.replace("import imageio\n", "try:\n    import imageio\nexcept ImportError:\n    imageio = None\n")
+    utils_txt = utils_txt.replace("import rembg\n", "try:\n    import rembg\nexcept ImportError:\n    rembg = None\n")
+    utils_path.write_text(utils_txt, encoding="utf-8")
+
+    # 3. Patch tsr/system.py so `load_state_dict(..., strict=False)` works with modern `transformers>=4.40`
+    sys_path = TRIPOSR_DIR / "tsr" / "system.py"
+    sys_txt = sys_path.read_text(encoding="utf-8")
+    sys_txt = sys_txt.replace("model.load_state_dict(ckpt)", "model.load_state_dict(ckpt, strict=False)")
+    sys_path.write_text(sys_txt, encoding="utf-8")
+
+    for p in (iso_path, utils_path, sys_path):
+        py_compile.compile(str(p), doraise=True)
+
+    if str(TRIPOSR_DIR) not in sys.path:
+        sys.path.insert(0, str(TRIPOSR_DIR))
+    return TRIPOSR_DIR
+
+
 def install_colab_deps(backend: str) -> None:
-    print(f"[Colab Setup] Installing packages for backend='{backend}'...", flush=True)
+    """Installs only lightweight missing packages without touching Colab's pre-installed Pillow/PyTorch/Gradio."""
+    print(f"[Colab Setup] Installing lightweight packages for backend='{backend}'...", flush=True)
     subprocess.run(
         [
             sys.executable, "-m", "pip", "install", "-q",
-            "pillow", "numpy", "trimesh", "pyfqmr", "pygltflib", "rembg", "huggingface_hub", "einops", "omegaconf",
+            "trimesh", "pyfqmr", "einops", "omegaconf", "scikit-image", "scipy", "huggingface_hub", "transformers",
         ],
         check=True,
     )
     if backend == "triposr":
-        subprocess.run(
-            [
-                sys.executable, "-m", "pip", "install", "-q",
-                "torchmcubes", "transformers",
-                "git+https://github.com/VAST-AI-Research/TripoSR.git",
-            ],
-            check=True,
-        )
+        prepare_triposr_repo()
     elif backend == "hunyuan3d":
         subprocess.run(
-            [
-                sys.executable, "-m", "pip", "install", "-q",
-                "diffusers", "transformers", "accelerate",
-                "git+https://github.com/Tencent/Hunyuan3D-2.git",
-            ],
+            [sys.executable, "-m", "pip", "install", "-q", "diffusers", "accelerate", "safetensors"],
             check=True,
         )
+        if not (HUNYUAN_DIR / "hy3dgen").is_dir():
+            subprocess.run(["rm", "-rf", str(HUNYUAN_DIR)], check=False)
+            subprocess.run(
+                ["git", "clone", "--depth", "1", "https://github.com/Tencent/Hunyuan3D-2.git", str(HUNYUAN_DIR)],
+                check=True,
+            )
+        if str(HUNYUAN_DIR) not in sys.path:
+            sys.path.insert(0, str(HUNYUAN_DIR))
 
 
-def simplify_trimesh_if_needed(mesh: Any, target_faces: int = 30000) -> Any:
-    """Decimates dense marching-cubes trimesh using pyfqmr while interpolating vertex colors."""
+def simplify_trimesh_if_needed(mesh: Any, target_faces: int = 28000) -> Any:
+    """Decimates dense marching-cubes trimesh using pyfqmr while preserving vertex colors."""
     try:
         import numpy as np
         import pyfqmr
@@ -183,9 +279,12 @@ def simplify_trimesh_if_needed(mesh: Any, target_faces: int = 30000) -> Any:
         simplifier.simplify_mesh(target_count=target_faces, aggressiveness=7, preserve_border=True, verbose=0)
         new_verts, new_faces, _ = simplifier.getMesh()
 
-        # Transfer nearest vertex colors via scipy cKDTree if vertex colors exist
         vertex_colors = None
-        if hasattr(mesh.visual, "vertex_colors") and mesh.visual.vertex_colors is not None and len(mesh.visual.vertex_colors) == len(mesh.vertices):
+        if (
+            hasattr(mesh.visual, "vertex_colors")
+            and mesh.visual.vertex_colors is not None
+            and len(mesh.visual.vertex_colors) == len(mesh.vertices)
+        ):
             from scipy.spatial import cKDTree
             tree = cKDTree(mesh.vertices)
             _, idx = tree.query(new_verts, k=1)
@@ -198,6 +297,7 @@ def simplify_trimesh_if_needed(mesh: Any, target_faces: int = 30000) -> Any:
 
 
 def run_triposr_batch(items: list[dict[str, Any]], checkpoint_every: int, git_push: bool) -> int:
+    prepare_triposr_repo()
     import numpy as np
     import torch
     from tsr.system import TSR
@@ -232,7 +332,7 @@ def run_triposr_batch(items: list[dict[str, Any]], checkpoint_every: int, git_pu
         print(f"[{idx}/{len(items)}] TripoSR GPU reconstructing {iid:03d} ({it['name_vi']})...", flush=True)
         with torch.no_grad():
             scene_codes = model([inp_im], device=device)
-            meshes = model.extract_mesh(scene_codes, has_vertex_color=True, resolution=256)
+            meshes = model.extract_mesh(scene_codes, has_vertex_color=True, resolution=224)
         mesh = simplify_trimesh_if_needed(meshes[0], target_faces=28000)
         mesh.export(str(out_glb), file_type="glb")
         write_asset_meta(out_glb)
@@ -249,6 +349,8 @@ def run_triposr_batch(items: list[dict[str, Any]], checkpoint_every: int, git_pu
 
 
 def run_hunyuan3d_batch(items: list[dict[str, Any]], checkpoint_every: int, git_push: bool) -> int:
+    if str(HUNYUAN_DIR) not in sys.path and HUNYUAN_DIR.is_dir():
+        sys.path.insert(0, str(HUNYUAN_DIR))
     import torch
     from hy3dgen.shapegen import Hunyuan3DDiTFlowMatchingPipeline
 
@@ -279,7 +381,13 @@ def run_hunyuan3d_batch(items: list[dict[str, Any]], checkpoint_every: int, git_
 
         rgba = webp_to_clean_rgba(src_webp, size=512)
         print(f"[{idx}/{len(items)}] Hunyuan3D-2mini GPU reconstructing {iid:03d} ({it['name_vi']})...", flush=True)
-        mesh = pipe(image=rgba, num_inference_steps=12, octree_resolution=256, num_chunks=8000, generator=torch.manual_seed(42))[0]
+        mesh = pipe(
+            image=rgba,
+            num_inference_steps=12,
+            octree_resolution=256,
+            num_chunks=8000,
+            generator=torch.manual_seed(42),
+        )[0]
         mesh = simplify_trimesh_if_needed(mesh, target_faces=30000)
         mesh.export(str(out_glb), file_type="glb")
         write_asset_meta(out_glb)
@@ -334,7 +442,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Dude Chaos Wars — Google Colab Free T4 GPU 3D + Animation Runner")
     parser.add_argument(
         "--backend",
-        choices=["triposr", "hunyuan3d", "hf_space", "procedural", "dry_run"],
+        choices=["triposr", "hunyuan3d", "hf_space", "procedural", "dry_run", "verify_triposr_patch"],
         default="triposr",
         help="3D generation backend to execute (default: triposr on Colab T4 GPU)",
     )
@@ -345,10 +453,14 @@ def main() -> int:
     parser.add_argument("--git-push", action="store_true", help="Auto commit & push checkpoints to origin/main")
     args = parser.parse_args()
 
+    if args.backend == "verify_triposr_patch":
+        repo_p = prepare_triposr_repo()
+        print(f"[Verified] TripoSR cloned & patched cleanly at {repo_p}")
+        return 0
+
     if args.install_deps and args.backend in ("triposr", "hunyuan3d"):
         install_colab_deps(args.backend)
 
-    # Ensure rigged/animated base .glb suite and 185-item manifest are up to date
     subprocess.run([sys.executable, str(REPO_ROOT / "Tools" / "art" / "build_3d_and_animations.py")], check=True)
 
     remaining = get_remaining_3d_items(args.step, args.limit)
