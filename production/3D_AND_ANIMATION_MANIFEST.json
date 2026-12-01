@@ -106,21 +106,21 @@
     },
     {
       "rank": 13,
-      "id": 153,
-      "slug": "anti_materiel",
-      "target_glb": "Assets/Models/AI_Hero_Trellis2/AI3D_153_anti_materiel.glb"
+      "id": 152,
+      "slug": "sniper_ban_tu_dong",
+      "target_glb": "Assets/Models/AI_Hero_Trellis2/AI3D_152_sniper_ban_tu_dong.glb"
     },
     {
       "rank": 14,
-      "id": 161,
-      "slug": "c4",
-      "target_glb": "Assets/Models/AI_Hero_Trellis2/AI3D_161_c4.glb"
+      "id": 176,
+      "slug": "c4_charge",
+      "target_glb": "Assets/Models/AI_Hero_Trellis2/AI3D_176_c4_charge.glb"
     },
     {
       "rank": 15,
       "id": 398,
-      "slug": "ban_ghe_quan_nuoc",
-      "target_glb": "Assets/Models/AI_Hero_Trellis2/AI3D_398_ban_ghe_quan_nuoc.glb"
+      "slug": "ban_cafe",
+      "target_glb": "Assets/Models/AI_Hero_Trellis2/AI3D_398_ban_cafe.glb"
     },
     {
       "rank": 16,
