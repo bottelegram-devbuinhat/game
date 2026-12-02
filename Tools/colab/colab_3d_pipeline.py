@@ -217,18 +217,30 @@ class MarchingCubeHelper(IsosurfaceHelper):
 '''
     iso_path.write_text(iso_code, encoding="utf-8")
 
-    # 2. Patch tsr/utils.py so unused top-level `import rembg` & `import imageio` never block startup
+    # 2. Patch tsr/utils.py idempotently (anchor at line start ^ so calling twice never re-indents!)
+    import re
     utils_path = TRIPOSR_DIR / "tsr" / "utils.py"
     utils_txt = utils_path.read_text(encoding="utf-8")
-    utils_txt = utils_txt.replace("import imageio\n", "try:\n    import imageio\nexcept ImportError:\n    imageio = None\n")
-    utils_txt = utils_txt.replace("import rembg\n", "try:\n    import rembg\nexcept ImportError:\n    rembg = None\n")
+    utils_txt = re.sub(
+        r"^import imageio\s*$",
+        "try:\n    import imageio\nexcept ImportError:\n    imageio = None",
+        utils_txt,
+        flags=re.MULTILINE,
+    )
+    utils_txt = re.sub(
+        r"^import rembg\s*$",
+        "try:\n    import rembg\nexcept ImportError:\n    rembg = None",
+        utils_txt,
+        flags=re.MULTILINE,
+    )
     utils_path.write_text(utils_txt, encoding="utf-8")
 
-    # 3. Patch tsr/system.py so `load_state_dict(..., strict=False)` works with modern `transformers>=4.40`
+    # 3. Patch tsr/system.py idempotently so `load_state_dict(..., strict=False)` works with modern `transformers>=4.40`
     sys_path = TRIPOSR_DIR / "tsr" / "system.py"
     sys_txt = sys_path.read_text(encoding="utf-8")
-    sys_txt = sys_txt.replace("model.load_state_dict(ckpt)", "model.load_state_dict(ckpt, strict=False)")
-    sys_path.write_text(sys_txt, encoding="utf-8")
+    if "strict=False" not in sys_txt:
+        sys_txt = sys_txt.replace("model.load_state_dict(ckpt)", "model.load_state_dict(ckpt, strict=False)")
+        sys_path.write_text(sys_txt, encoding="utf-8")
 
     for p in (iso_path, utils_path, sys_path):
         py_compile.compile(str(p), doraise=True)
