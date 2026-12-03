@@ -1,0 +1,66 @@
+{
+  "suite": "Dude Chaos Wars — Automated WebGL E2E Playtest",
+  "total_checks": 11,
+  "passed": 11,
+  "failed": 0,
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "checks": [
+    {
+      "test": "01_boot_and_catalog",
+      "status": "PASS",
+      "detail": "Loaded {'weapons': 48, 'vehicles': 18, 'districts': 12, 'missions': 20, 'shop': 25, 'equipment': 59, 'emotes': 2, 'impacts': 1, 'totalAssets': 185} & 31 GLB 3D models"
+    },
+    {
+      "test": "02_start_downtown_mission_01",
+      "status": "PASS",
+      "detail": "Started=True, Mission='Wake Up, Dude', Anim=Idle_Breathe"
+    },
+    {
+      "test": "03_sprint_movement_and_rig_anim",
+      "status": "PASS",
+      "detail": "Moved 9.45m, SkeletalAnim=Sprint_Cycle"
+    },
+    {
+      "test": "04_ak_rifle_fire_explosion_and_wanted",
+      "status": "PASS",
+      "detail": "Weapon=AK Rifle (ammo=29), Barrels 9->8, Wanted=1★"
+    },
+    {
+      "test": "05_weapon_reload",
+      "status": "PASS",
+      "detail": "Reloading triggered=True and refilled cleanly"
+    },
+    {
+      "test": "06_hijack_drive_and_complete_mission_01",
+      "status": "PASS",
+      "detail": "Vehicle=veh_sedan, Speed=119 km/h, MissionsCompleted=1, Cash=$1295"
+    },
+    {
+      "test": "07_first_person_cockpit_rgba_view",
+      "status": "PASS",
+      "detail": "1st-Person RGBA vehicle interior cockpit rendered with live 3D windshield view"
+    },
+    {
+      "test": "08_enterable_interior_bank_heist",
+      "status": "PASS",
+      "detail": "Bank Vault Heist Cash $1295 -> $3795, Wanted=5★"
+    },
+    {
+      "test": "09_uav_tactical_drone_strike",
+      "status": "PASS",
+      "detail": "UAV tactical HUD & orbital missile strike verified"
+    },
+    {
+      "test": "10_airport_helicopter_flight",
+      "status": "PASS",
+      "detail": "Flying veh_helicopter at altitude y=17.5m, speed=117 km/h"
+    },
+    {
+      "test": "11_zero_runtime_and_asset_errors",
+      "status": "PASS",
+      "detail": "console_errors=0, page_errors=0, failed_requests=0"
+    }
+  ]
+}

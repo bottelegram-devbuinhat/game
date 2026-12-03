@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dude Chaos Wars — Open-World 3D Playable Build (Unity 6.3 Data & GLB Assets)</title>
+  <meta name="description" content="Bản đóng gói chơi thử 3D thế giới mở của Dude Chaos Wars: 12 quận (2.29 km²), 48 vũ khí, 18 phương tiện, 20 nhiệm vụ cốt truyện, hệ thống truy nã 5 sao và mô hình 3D GLB gắn xương." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0e13'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-size='36' font-family='Impact,sans-serif' fill='%23f5b027'%3EDC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D WebGL Viewport -->
+  <main id="game-canvas-container" aria-label="3D Open World Viewport"></main>
+
+  <!-- First-Person RGBA Vehicle Cockpit Overlay -->
+  <div id="cockpit-overlay">
+    <img id="cockpit-img" src="" alt="Vehicle Cockpit Interior" />
+  </div>
+
+  <!-- UAV Drone Tactical Feed Overlay -->
+  <div id="uav-overlay">
+    <img id="uav-hud-img" src="" alt="UAV Tactical HUD" />
+    <div class="uav-banner">CHẾ ĐỘ UAV TRINH SÁT &amp; KHÔNG KÍCH — NHẤP CHUỘT TRÁI ĐỂ PHÓNG TÊN LỬA | [U] THOÁT</div>
+  </div>
+
+  <!-- Aim Reticle & Hit Vignette -->
+  <div id="crosshair"></div>
+  <div id="damage-flash"></div>
+
+  <!-- Main Menu Screen -->
+  <section id="main-menu" aria-label="Main Menu">
+    <div class="menu-hero">
+      <h1 class="menu-title-sr">Dude Chaos Wars — Bản Đóng Gói Chơi Thử Thế Giới Mở 3D</h1>
+      <img id="menu-logo-img" class="menu-logo" src="" alt="Dude Chaos Wars Logo" />
+      <p class="menu-subtitle">
+        Thế giới mở <strong>12 Quận (2.29 km²)</strong> tích hợp trực tiếp <strong>107 mô hình 3D .GLB gắn xương &amp; Neural PBR</strong>,
+        <strong>48 Vũ khí</strong>, <strong>18 Phương tiện</strong>, <strong>20 Nhiệm vụ</strong> và <strong>Hệ thống Truy nã 5 Sao</strong>.
+      </p>
+      <div id="loading-bar-wrap">
+        <div class="loading-track"><div id="loading-fill"></div></div>
+        <div id="loading-text">Đang nạp dữ liệu 196 .asset &amp; mô hình 3D GLB...</div>
+      </div>
+      <div class="menu-actions">
+        <button id="btn-play-now" class="btn-primary" type="button">
+          <span>▶ VÀO THÀNH PHỐ (CHƠI NGAY)</span>
+          <span>ENTER</span>
+        </button>
+        <button id="btn-menu-missions" class="btn-secondary" type="button">
+          <span>🎯 CHỌN NHIỆM VỤ (20 NHIỆM VỤ)</span>
+          <span>J</span>
+        </button>
+        <button id="btn-menu-arsenal" class="btn-secondary" type="button">
+          <span>🔫 KHO 48 SÚNG &amp; GỌI 18 XE</span>
+          <span>TAB</span>
+        </button>
+      </div>
+    </div>
+
+    <aside class="menu-controls-card" aria-label="Controls Guide">
+      <h2>Bảng Điều Khiển Nhanh</h2>
+      <div class="key-row"><span>Di chuyển / Lái xe</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+      <div class="key-row"><span>Chạy nước rút / Phanh tay</span><span><kbd>Shift</kbd> / <kbd>Space</kbd></span></div>
+      <div class="key-row"><span>Ngắm &amp; Bắn vũ khí</span><span><kbd>Chuột Trái</kbd> / <kbd>K</kbd></span></div>
+      <div class="key-row"><span>Lên / Xuống xe / Cướp ATM</span><span><kbd>E</kbd></span></div>
+      <div class="key-row"><span>Vào Tòa nhà / Cận chiến</span><span><kbd>F</kbd></span></div>
+      <div class="key-row"><span>Đổi góc nhìn 3D / Buồng lái 1P</span><span><kbd>V</kbd></span></div>
+      <div class="key-row"><span>Nạp đạn / Đổi súng nhanh</span><span><kbd>R</kbd> / <kbd>1</kbd>-<kbd>8</kbd></span></div>
+      <div class="key-row"><span>Kho 48 Súng &amp; Gọi 18 Xe</span><span><kbd>Tab</kbd></span></div>
+      <div class="key-row"><span>Bản đồ 12 Quận &amp; Dịch chuyển</span><span><kbd>M</kbd></span></div>
+      <div class="key-row"><span>UAV Không kích / Nhảy Emote</span><span><kbd>U</kbd> / <kbd>B</kbd></span></div>
+    </aside>
+  </section>
+
+  <!-- In-Game HUD -->
+  <header id="hud" class="hidden">
+    <div class="hud-top-left">
+      <div id="minimap-open-btn" class="minimap-frame hud-interactive" title="Nhấn [M] mở Bản đồ 12 Quận">
+        <canvas id="minimap-canvas" width="168" height="168"></canvas>
+      </div>
+      <div id="hud-district" class="district-tag">Trung Tâm Thành Phố (Downtown)</div>
+    </div>
+
+    <div class="hud-top-right">
+      <div id="wanted-stars" class="wanted-row" aria-label="Wanted Level">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <div class="stats-pill">
+        <span id="hud-cash">$500</span>
+        <span id="hud-rep">0 REP</span>
+      </div>
+      <div class="quick-toolbar hud-interactive">
+        <button id="btn-hud-shop" class="hud-btn" type="button">[TAB] KHO SÚNG &amp; XE</button>
+        <button id="btn-hud-map" class="hud-btn" type="button">[M] 12 QUẬN</button>
+        <button id="btn-hud-missions" class="hud-btn" type="button">[J] NHIỆM VỤ</button>
+        <button id="btn-hud-uav" class="hud-btn" type="button">[U] UAV</button>
+        <button id="btn-hud-cam" class="hud-btn" type="button">[V] GÓC NHÌN</button>
+        <button id="btn-hud-touch" class="hud-btn" type="button">📱 CẢM ỨNG</button>
+      </div>
+    </div>
+
+    <div class="hud-bottom-left">
+      <div id="interaction-prompt">[E] Lên xe Sedan</div>
+      <div class="vitals-card">
+        <div class="bar-group">
+          <span class="bar-label">MÁU</span>
+          <div class="bar-track"><div id="hp-fill"></div></div>
+          <span id="hp-text">100</span>
+        </div>
+        <div class="bar-group">
+          <span class="bar-label">GIÁP</span>
+          <div class="bar-track"><div id="armor-fill"></div></div>
+          <span id="armor-text">50</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-center">
+      <div id="toast-banner">HOÀN THÀNH NHIỆM VỤ! +$750</div>
+      <div class="mission-card">
+        <div class="mission-header">
+          <span id="mission-title">NHIỆM VỤ 01: WAKE UP, DUDE</span>
+          <span id="mission-timer">06:00</span>
+        </div>
+        <div id="mission-objective">Mục tiêu: Ra phố và cướp một chiếc xe ([E])</div>
+        <div id="mission-dialogue">"Dậy đi. Thành phố này không chờ ai đâu."</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div id="vehicle-hud">
+        <div>
+          <div id="veh-name" style="font-size:12px;font-weight:800;color:#cbd5e1;">Sedan</div>
+          <div id="veh-hp" style="font-size:11px;color:#2ec4b6;">Độ bền: 100%</div>
+        </div>
+        <div style="text-align:right;">
+          <div id="veh-speed" class="speed-readout">0</div>
+          <div class="speed-unit">KM/H</div>
+        </div>
+      </div>
+
+      <div class="weapon-card hud-interactive" id="weapon-cycle-card" title="Nhấp để đổi súng nhanh">
+        <img id="weapon-icon" src="" alt="Equipped Weapon" />
+        <div class="weapon-meta">
+          <div id="weapon-name">9mm Pistol</div>
+          <div id="weapon-ammo">12 / ∞</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Touch / Mobile Controls -->
+  <div id="touch-controls">
+    <div id="touch-joystick-zone"><div id="touch-joystick-knob"></div></div>
+    <div class="touch-action-pad">
+      <button id="btn-touch-fire" class="touch-btn fire" type="button">BẮN</button>
+      <button id="btn-touch-use" class="touch-btn" type="button">LÊN XE</button>
+      <button id="btn-touch-jump" class="touch-btn" type="button">NHẢY</button>
+      <button id="btn-touch-reload" class="touch-btn" type="button">NẠP ĐẠN</button>
+    </div>
+  </div>
+
+  <!-- Arsenal / Vehicle Spawner / Missions / Map Modal -->
+  <div id="catalog-modal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">KHO VŨ KHÍ &amp; PHƯƠNG TIỆN (DUDE CHAOS WARS)</h2>
+        <button id="btn-close-modal" class="hud-btn" type="button">✕ ĐÓNG [ESC]</button>
+      </div>
+      <div class="modal-tabs">
+        <button id="tab-weapons" class="tab-btn active" type="button">🔫 48 Vũ Khí</button>
+        <button id="tab-vehicles" class="tab-btn" type="button">🚗 Gọi 18 Loại Xe</button>
+        <button id="tab-districts" class="tab-btn" type="button">🗺️ Dịch Chuyển 12 Quận</button>
+        <button id="tab-missions" class="tab-btn" type="button">🎯 20 Nhiệm Vụ Cốt Truyện</button>
+      </div>
+      <div id="modal-grid" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Building Interior Modal -->
+  <div id="interior-modal" class="modal-backdrop">
+    <div class="modal-panel" style="max-width:720px;">
+      <div class="modal-header">
+        <h2 id="interior-title">Bên Trong Tòa Nhà</h2>
+        <button id="btn-close-interior" class="hud-btn" type="button">✕ RỜI KHỎI [ESC]</button>
+      </div>
+      <div class="interior-scene-view">
+        <img id="interior-img" src="" alt="Building Interior Render" />
+        <p id="interior-desc" style="font-size:14px;color:#cbd5e1;"></p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button id="btn-interior-action" class="btn-primary" type="button">THỰC HIỆN HÀNH ĐỘNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

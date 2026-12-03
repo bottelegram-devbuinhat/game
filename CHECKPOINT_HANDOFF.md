@@ -87,21 +87,21 @@ Tất cả các file `.glb` được sinh bởi [`Tools/art/build_3d_and_animati
 
 ---
 
-## 🎯 4. NHIỆM VỤ TIẾP THEO (DÀNH CHO BƯỚC BUILD UNITY APK & MỞ RỘNG)
+## 🎯 4. BẢN ĐÓNG GÓI CHƠI THỬ (PLAYABLE 3D WEBGL) & HƯỚNG DẪN BUILD APK ANDROID
 
-Toàn bộ các bước code C#, dữ liệu `.asset`, `185/185` ảnh 2D và `107` mô hình 3D `.glb` (`87` mẫu gắn xương/animation + `20/20` mẫu Hero Neural PBR `.glb`) trên môi trường Linux cloud đã **hoàn tất 100%**. Bước cuối cùng cần máy cài giao diện **Unity Editor**:
+Dự án hiện có **2 phương thức đóng gói & chạy game**:
 
-### Bước 1 (Chính): Mở Project trong Unity 6.3 LTS (`6000.3.28f1`) & Build APK Android
-1. Cài đặt **Unity Hub** + Editor **`Unity 6000.3.28f1`** kèm module **Android Build Support (SDK/NDK + OpenJDK + IL2CPP)**.
-2. Mở thư mục gốc repository `game/`.
-3. Trên thanh menu Unity Editor, chạy công cụ tự động đã viết sẵn trong `Assets/Scripts/Editor/`:
-   - `DudeChaos -> Rebuild All Prefabs & Wire Scenes` (tự động gắn toàn bộ `.glb` trong `Assets/Models/` và sprite trong `renders/` vào Prefab nhân vật, 18 xe, 48 súng, 12 quận).
-4. Vào `File -> Build Profiles -> Android -> Build` để xuất file `.apk` / `.aab` (ARM64 IL2CPP, URP Forward).
+### 4.1. Chơi Thử Ngay Bản Đóng Gói 3D Thế Giới Mở (`PlayableGame/` & `DudeChaosWars_Playable_WebGL.zip`)
+- Được biên dịch trực tiếp bởi [`Tools/build/package_playable_game.py`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/build/package_playable_game.py) từ **100% dữ liệu `.asset` thật** (`48` vũ khí, `18` xe, `12` quận, `20` nhiệm vụ, `25` shop), **mô hình 3D `.glb` gắn xương & Neural PBR** (`Assets/Models/`) và **ảnh `RGBA .webp`** (`renders/`).
+- File đóng gói độc lập: [`DudeChaosWars_Playable_WebGL.zip`](file:///home/antigravity/bottelegram-devbuinhat/game/DudeChaosWars_Playable_WebGL.zip) (`29.75 MB`, chạy offline không cần mạng ngoài).
+- Chạy kiểm thử E2E tự động 11 kịch bản chơi thật trên Chromium WebGL (`11/11 PASS`):
+  ```bash
+  python3 -u Tools/build/playtest_e2e.py
+  ```
 
-### Bước 2 (Tùy chọn mở rộng thêm 3D Mesh cho các đạo cụ phụ còn lại):
-- Đã có đủ 20/20 mẫu Hero Neural 3D `.glb` trong [`Assets/Models/AI_Hero_Trellis2/`](file:///home/antigravity/bottelegram-devbuinhat/game/Assets/Models/AI_Hero_Trellis2). Nếu muốn chuyển thêm các đạo cụ phụ khác trong `renders/buoc_01..05/` sang Neural 3D miễn phí:
-  - Chạy trực tiếp `python3 -u Tools/art/run_hf_trellis_3d.py` sau giờ hồi quota Hugging Face ZeroGPU, **hoặc**
-  - Mở [`Tools/colab/DudeChaos_3D_Animation_Colab.ipynb`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/colab/DudeChaos_3D_Animation_Colab.ipynb) trên **Google Colab Free T4 GPU** (100% miễn phí).
+### 4.2. Build Native Android `.APK` bằng Unity 6.3 LTS (`6000.3.28f1`) hoặc GitHub Actions CI
+1. **Tự động trên GitHub Actions**: Workflow [`.github/workflows/build-unity-apk.yml`](file:///home/antigravity/bottelegram-devbuinhat/game/.github/workflows/build-unity-apk.yml) tự động chạy 1.065 bài `LogicTests`, xuất gói `DudeChaosWars-Playable-WebGL`, và build `DudeChaosWars-Android-APK` khi cấu hình `UNITY_LICENSE` trong GitHub Secrets.
+2. **Trên máy cài Unity Editor (`6000.3.28f1`)**: Chạy [`Tools/build/build_unity_apk.sh`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/build/build_unity_apk.sh) hoặc mở menu `DudeChaos -> Bootstrap -> Bootstrap All Scenes` rồi `DudeChaos -> Build -> Android Development APK` ([`BuildScript.cs`](file:///home/antigravity/bottelegram-devbuinhat/game/Assets/Editor/BuildScript.cs)).
 
 ---
 
