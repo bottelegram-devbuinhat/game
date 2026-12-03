@@ -1,0 +1,10 @@
+{"id": 518, "file": "518 Ống nghe.webp", "model": "FLUX.1-pro", "seed": 1518, "steps": 24, "cfg": 4.0, "size": "1024x1024", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 521, "file": "521 Khẩu trang y tế.webp", "model": "FLUX.1-pro", "seed": 1521, "steps": 24, "cfg": 4.0, "size": "1024x1024", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 534, "file": "534 Kẹo cao su.webp", "model": "FLUX.1-pro", "seed": 1534, "steps": 24, "cfg": 4.0, "size": "1024x1024", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 536, "file": "536 Logo trò chơi.webp", "model": "FLUX.1-pro", "seed": 1536, "steps": 24, "cfg": 4.0, "size": "1024x512", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 537, "file": "537 Logo phụ.webp", "model": "FLUX.1-pro", "seed": 1537, "steps": 24, "cfg": 4.0, "size": "512x512", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 540, "file": "540 Icon súng trường.webp", "model": "FLUX.1-pro", "seed": 1540, "steps": 24, "cfg": 4.0, "size": "128x128", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 541, "file": "541 Icon shotgun.webp", "model": "FLUX.1-pro", "seed": 1541, "steps": 24, "cfg": 4.0, "size": "128x128", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 553, "file": "553 Icon âm thanh.webp", "model": "FLUX.1-pro", "seed": 1553, "steps": 24, "cfg": 4.0, "size": "128x128", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 573, "file": "573 Khung túi đồ.webp", "model": "FLUX.1-pro", "seed": 1573, "steps": 24, "cfg": 4.0, "size": "1024x512", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}
+{"id": 577, "file": "577 Atlas icon 4x4.webp", "model": "FLUX.1-pro", "seed": 1577, "steps": 24, "cfg": 4.0, "size": "1024x1024", "status": "PASS", "note": "step=4; bg_mode=pure_white_border; png_border_white=100.0%"}

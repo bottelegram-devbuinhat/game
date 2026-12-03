@@ -1,0 +1,219 @@
+{
+  "spec": "07_RENDER_VA_KIEM.md & 08_RENDER_AND_CHECK_EN.md",
+  "total_items": 185,
+  "pass_count": 185,
+  "redo_count": 0,
+  "fail_count": 0,
+  "gates_G1_to_G12": {
+    "G1": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G2": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G3": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G4": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G5": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G6": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G7": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G8": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G9": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G10": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G11": {
+      "status": "PASS",
+      "failures": []
+    },
+    "G12": {
+      "status": "PASS",
+      "failures": []
+    }
+  },
+  "closeout_7_of_7": {
+    "1_complete_and_named_100pct": true,
+    "2_zero_pending_redo": true,
+    "3_all_fail_documented": true,
+    "4_no_checkerboard_and_webp_has_alpha": true,
+    "5_no_text_dimensions_gizmo": true,
+    "6_render_log_matches_real_files": true,
+    "7_zips_valid_flat_no_stray_files": true
+  },
+  "zips": {
+    "buoc_01.zip": {
+      "count": 31,
+      "expected": 31,
+      "flat_and_exact": true
+    },
+    "buoc_02.zip": {
+      "count": 72,
+      "expected": 72,
+      "flat_and_exact": true
+    },
+    "buoc_03.zip": {
+      "count": 30,
+      "expected": 30,
+      "flat_and_exact": true
+    },
+    "buoc_04.zip": {
+      "count": 10,
+      "expected": 10,
+      "flat_and_exact": true
+    },
+    "buoc_05.zip": {
+      "count": 42,
+      "expected": 42,
+      "flat_and_exact": true
+    }
+  },
+  "step_models": {
+    "buoc_01..03_05": "FLUX.1-schnell (steps=4..8, cfg=3.5, seed=1000+ID)",
+    "buoc_04": "FLUX.1-pro (steps=24, cfg=4.0, seed=1000+ID)"
+  },
+  "evidence_sample_first_10": [
+    {
+      "id": 1,
+      "step": 1,
+      "file": "001 Dude mặc định.webp",
+      "size": "1536x1024",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 35.73,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 8,
+      "step": 1,
+      "file": "008 Dude đồ bơi.webp",
+      "size": "1536x1024",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 29.2,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 22,
+      "step": 1,
+      "file": "022 Cảnh sát đặc nhiệm.webp",
+      "size": "1536x1024",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 32.03,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 29,
+      "step": 1,
+      "file": "029 Lính nghĩa vụ.webp",
+      "size": "1536x1024",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 33.86,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 32,
+      "step": 1,
+      "file": "032 Lễ tân khách sạn.webp",
+      "size": "1536x1024",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 26.04,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 34,
+      "step": 1,
+      "file": "034 Đầu bếp.webp",
+      "size": "1536x1024",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 30.58,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 53,
+      "step": 1,
+      "file": "053 Đầu đội mũ bảo hiểm.webp",
+      "size": "512x512",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 42.99,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 57,
+      "step": 1,
+      "file": "057 Bàn tay trái mở.webp",
+      "size": "512x512",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 22.3,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 60,
+      "step": 1,
+      "file": "060 Chân quần dài.webp",
+      "size": "512x512",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 15.87,
+      "margin_2pct_ok": true
+    },
+    {
+      "id": 61,
+      "step": 1,
+      "file": "061 Chân quầnngắn.webp",
+      "size": "512x512",
+      "size_ok": true,
+      "png_border_white_pct": 100.0,
+      "webp_alpha": true,
+      "webp_border_transparent_pct": 100.0,
+      "fg_coverage_pct": 14.62,
+      "margin_2pct_ok": true
+    }
+  ]
+}

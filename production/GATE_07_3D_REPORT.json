@@ -1,0 +1,2469 @@
+{
+  "spec": "07_RENDER_VA_KIEM.md §6 & 08_RENDER_AND_CHECK_EN.md §6",
+  "total_glb_files": 107,
+  "pass_count": 107,
+  "fail_count": 0,
+  "assets": [
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_062_sedan.glb",
+      "status": "PASS",
+      "triangles": 34000,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.9681,
+        0.0,
+        -2.275
+      ],
+      "bbox_max": [
+        0.9681,
+        1.3854,
+        2.275
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_064_muscle_gt.glb",
+      "status": "PASS",
+      "triangles": 35160,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -2.325,
+        0.0,
+        -0.9489
+      ],
+      "bbox_max": [
+        2.325,
+        1.3362,
+        0.9489
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_077_taxi.glb",
+      "status": "PASS",
+      "triangles": 35432,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -2.275,
+        0.0,
+        -0.8927
+      ],
+      "bbox_max": [
+        2.275,
+        1.8538,
+        0.8927
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_086_xe_tai_nho.glb",
+      "status": "PASS",
+      "triangles": 33908,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -2.1234,
+        0.0,
+        -2.55
+      ],
+      "bbox_max": [
+        2.1234,
+        2.7411,
+        2.55
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_110_xe_ban_kem.glb",
+      "status": "PASS",
+      "triangles": 34120,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -1.3266,
+        0.0,
+        -2.475
+      ],
+      "bbox_max": [
+        1.3266,
+        3.583,
+        2.475
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_122_sung_luc_9mm.glb",
+      "status": "PASS",
+      "triangles": 33874,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.12,
+        0.0,
+        -0.0164
+      ],
+      "bbox_max": [
+        0.12,
+        0.1352,
+        0.0164
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_126_revolver_44.glb",
+      "status": "PASS",
+      "triangles": 33972,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.15,
+        0.0,
+        -0.0231
+      ],
+      "bbox_max": [
+        0.15,
+        0.141,
+        0.0231
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_130_uzi.glb",
+      "status": "PASS",
+      "triangles": 35764,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.0199,
+        0.0,
+        -0.23
+      ],
+      "bbox_max": [
+        0.0199,
+        0.1929,
+        0.23
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_133_smg_vector.glb",
+      "status": "PASS",
+      "triangles": 34970,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.0282,
+        0.0,
+        -0.31
+      ],
+      "bbox_max": [
+        0.0282,
+        0.2741,
+        0.31
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_135_ak.glb",
+      "status": "PASS",
+      "triangles": 1840,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.44,
+        0.0,
+        -0.0336
+      ],
+      "bbox_max": [
+        0.44,
+        0.2634,
+        0.0336
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_137_carbine.glb",
+      "status": "PASS",
+      "triangles": 2985,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.42,
+        0.0,
+        -0.042
+      ],
+      "bbox_max": [
+        0.42,
+        0.2788,
+        0.042
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_148_combat_shotgun.glb",
+      "status": "PASS",
+      "triangles": 2334,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.48,
+        0.0,
+        -0.0375
+      ],
+      "bbox_max": [
+        0.48,
+        0.2497,
+        0.0375
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_152_sniper_ban_tu_dong.glb",
+      "status": "PASS",
+      "triangles": 5038,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.54,
+        0.0,
+        -0.5397
+      ],
+      "bbox_max": [
+        0.54,
+        0.3137,
+        0.5397
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_176_c4_charge.glb",
+      "status": "PASS",
+      "triangles": 41011,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.1395,
+        0.0,
+        -0.14
+      ],
+      "bbox_max": [
+        0.1395,
+        0.2065,
+        0.14
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_398_ban_cafe.glb",
+      "status": "PASS",
+      "triangles": 13546,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.55,
+        0.0,
+        -0.5492
+      ],
+      "bbox_max": [
+        0.55,
+        0.9482,
+        0.5492
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_472_drone_flycam_trinh_sat.glb",
+      "status": "PASS",
+      "triangles": 11344,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.34,
+        0.0,
+        -0.3199
+      ],
+      "bbox_max": [
+        0.34,
+        0.2899,
+        0.3199
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_593_cuc_nong_dieu_hoa.glb",
+      "status": "PASS",
+      "triangles": 29861,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.43,
+        0.0,
+        -0.1937
+      ],
+      "bbox_max": [
+        0.43,
+        0.6979,
+        0.1937
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_683_ghe_cho.glb",
+      "status": "PASS",
+      "triangles": 18044,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.91,
+        0.0,
+        -0.4743
+      ],
+      "bbox_max": [
+        0.91,
+        0.9231,
+        0.4743
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_708_bang_dieu_khien_ten_lua.glb",
+      "status": "PASS",
+      "triangles": 28338,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.675,
+        0.0,
+        -0.5593
+      ],
+      "bbox_max": [
+        0.675,
+        1.1207,
+        0.5593
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/AI_Hero_Trellis2/AI3D_709_tram_dieu_khien_uav.glb",
+      "status": "PASS",
+      "triangles": 26667,
+      "tri_budget": 55000,
+      "bbox_min": [
+        -0.49,
+        0.0,
+        -0.3123
+      ],
+      "bbox_max": [
+        0.49,
+        0.9198,
+        0.3123
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 0
+    },
+    {
+      "file": "Assets/Models/Characters/CHR_NPC_Citizen_Rigged.glb",
+      "status": "PASS",
+      "triangles": 204,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.31,
+        -0.04,
+        -0.12
+      ],
+      "bbox_max": [
+        0.31,
+        1.83,
+        0.17
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 19
+    },
+    {
+      "file": "Assets/Models/Characters/CHR_NPC_Gang_Rigged.glb",
+      "status": "PASS",
+      "triangles": 204,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.31,
+        -0.04,
+        -0.12
+      ],
+      "bbox_max": [
+        0.31,
+        1.83,
+        0.17
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 19
+    },
+    {
+      "file": "Assets/Models/Characters/CHR_NPC_Military_Rigged.glb",
+      "status": "PASS",
+      "triangles": 204,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.31,
+        -0.04,
+        -0.12
+      ],
+      "bbox_max": [
+        0.31,
+        1.83,
+        0.17
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 19
+    },
+    {
+      "file": "Assets/Models/Characters/CHR_NPC_Police_Rigged.glb",
+      "status": "PASS",
+      "triangles": 204,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.31,
+        -0.04,
+        -0.12
+      ],
+      "bbox_max": [
+        0.31,
+        1.83,
+        0.17
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 19
+    },
+    {
+      "file": "Assets/Models/Characters/CHR_PlayerDude_Rigged.glb",
+      "status": "PASS",
+      "triangles": 204,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.31,
+        -0.04,
+        -0.12
+      ],
+      "bbox_max": [
+        0.31,
+        1.83,
+        0.17
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 19
+    },
+    {
+      "file": "Assets/Models/Props/PRP_375_Streetlight.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.2,
+        0.0,
+        -0.4
+      ],
+      "bbox_max": [
+        0.2,
+        4.5,
+        0.4
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_376_Traffic_Light.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.25,
+        0.0,
+        -0.25
+      ],
+      "bbox_max": [
+        0.25,
+        3.8,
+        0.25
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_398_Cafe_Table.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.55,
+        0.0,
+        -0.55
+      ],
+      "bbox_max": [
+        0.55,
+        0.78,
+        0.55
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_399_Explosive_Barrel.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.31,
+        0.0,
+        -0.31
+      ],
+      "bbox_max": [
+        0.31,
+        0.95,
+        0.31
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_405_Military_Crate.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.6,
+        0.0,
+        -0.4
+      ],
+      "bbox_max": [
+        0.6,
+        0.75,
+        0.4
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_469_Ammo_Crate.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.425,
+        0.0,
+        -0.275
+      ],
+      "bbox_max": [
+        0.425,
+        0.55,
+        0.275
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_470_Auto_Turret.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.55,
+        0.0,
+        -0.55
+      ],
+      "bbox_max": [
+        0.55,
+        1.35,
+        0.55
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_472_Drone_Flycam.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.325,
+        0.0,
+        -0.325
+      ],
+      "bbox_max": [
+        0.325,
+        0.22,
+        0.325
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_473_Landmine.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.175,
+        0.0,
+        -0.175
+      ],
+      "bbox_max": [
+        0.175,
+        0.1,
+        0.175
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_593_AC_Outdoor.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.425,
+        0.0,
+        -0.18
+      ],
+      "bbox_max": [
+        0.425,
+        0.62,
+        0.18
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_596_Rolling_Door.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.6,
+        0.0,
+        -0.09
+      ],
+      "bbox_max": [
+        1.6,
+        2.8,
+        0.09
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_610_ATM_Machine.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.425,
+        0.0,
+        -0.375
+      ],
+      "bbox_max": [
+        0.425,
+        1.75,
+        0.375
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_683_Waiting_Chairs.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.925,
+        0.0,
+        -0.31
+      ],
+      "bbox_max": [
+        0.925,
+        0.82,
+        0.31
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_708_Missile_Console.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.675,
+        0.0,
+        -0.425
+      ],
+      "bbox_max": [
+        0.675,
+        1.15,
+        0.425
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_709_UAV_Station.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.475,
+        0.0,
+        -0.375
+      ],
+      "bbox_max": [
+        0.475,
+        0.65,
+        0.375
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Props/PRP_710_Remote_Control.glb",
+      "status": "PASS",
+      "triangles": 24,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.16,
+        0.0,
+        -0.11
+      ],
+      "bbox_max": [
+        0.16,
+        0.18,
+        0.11
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 3
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Ambulance.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.18,
+        -0.0,
+        -2.6
+      ],
+      "bbox_max": [
+        1.18,
+        2.814,
+        2.6
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Anti_Air_Truck.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.33,
+        -0.0,
+        -3.1
+      ],
+      "bbox_max": [
+        1.33,
+        3.108,
+        3.1
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Armoured_Carrier.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.38,
+        -0.0,
+        -3.0
+      ],
+      "bbox_max": [
+        1.38,
+        2.912,
+        3.0
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Cargo_Van.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.13,
+        -0.0,
+        -2.45
+      ],
+      "bbox_max": [
+        1.13,
+        2.618,
+        2.45
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_City_Bus.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.38,
+        -0.0,
+        -4.75
+      ],
+      "bbox_max": [
+        1.38,
+        3.5,
+        4.75
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Helicopter.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -3.25,
+        -0.0,
+        -3.9
+      ],
+      "bbox_max": [
+        3.25,
+        2.83,
+        3.9
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Light_Jet.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -3.88,
+        -0.0,
+        -4.4
+      ],
+      "bbox_max": [
+        3.88,
+        2.618,
+        4.4
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Monster_Truck.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.43,
+        -0.0,
+        -2.5
+      ],
+      "bbox_max": [
+        1.43,
+        3.01,
+        2.5
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Muscle_GT.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.08,
+        -0.0,
+        -2.3
+      ],
+      "bbox_max": [
+        1.08,
+        1.883,
+        2.3
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Pickup_Truck.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.13,
+        -0.0,
+        -2.55
+      ],
+      "bbox_max": [
+        1.13,
+        2.275,
+        2.55
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Police_Cruiser.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.08,
+        -0.0,
+        -2.35
+      ],
+      "bbox_max": [
+        1.08,
+        1.981,
+        2.35
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Rocket_Truck.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.38,
+        -0.0,
+        -3.25
+      ],
+      "bbox_max": [
+        1.38,
+        3.206,
+        3.25
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Sedan.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.055,
+        -0.0,
+        -2.25
+      ],
+      "bbox_max": [
+        1.055,
+        1.9516,
+        2.25
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Sport_Bike.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.505,
+        -0.0,
+        -1.025
+      ],
+      "bbox_max": [
+        0.505,
+        1.687,
+        1.025
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Sport_Coupe.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.09,
+        -0.0,
+        -2.225
+      ],
+      "bbox_max": [
+        1.09,
+        1.8144,
+        2.225
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Street_Bike.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.49,
+        -0.0,
+        -1.0
+      ],
+      "bbox_max": [
+        0.49,
+        1.6576,
+        1.0
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Tank.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.73,
+        -0.0,
+        -3.6
+      ],
+      "bbox_max": [
+        1.73,
+        3.108,
+        3.6
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Vehicles/VEH_Taxi.glb",
+      "status": "PASS",
+      "triangles": 120,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -1.055,
+        -0.0,
+        -2.275
+      ],
+      "bbox_max": [
+        1.055,
+        1.981,
+        2.275
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 6
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_9mm_Pistol.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_AK_Rifle.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Airburst_Rifle.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Anti_Materiel.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Anti_Tank_Rifle.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Arc_Caster.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Auto_Shotgun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Baseball_Bat.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Battle_Rifle.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Bolt_Sniper.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Burst_Carbine.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_C4_Charge.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Carbine.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Chainsaw.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Charge_Rifle.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Combat_Shotgun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Compact_Pistol.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Crowbar.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_DMR.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Double_Barrel.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Flamethrower.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Flare_Gun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Frag_Grenade.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Grenade_Launcher.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Heavy_Pistol.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Katana.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Knife.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_LMG.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Laser_Rifle.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Machine_Pistol.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Micro_SMG.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Minigun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Molotov.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Mortar_Tube.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Nailgun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_PDW.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Pump_Shotgun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Railgun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Revolver_44.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Rocket_Launcher.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.07,
+        -0.231,
+        -0.343
+      ],
+      "bbox_max": [
+        0.07,
+        0.1652,
+        0.637
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Sawn_off.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Semi_Sniper.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Sledgehammer.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Slug_Shotgun.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Stun_Baton.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Taser.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Uzi.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.03,
+        -0.132,
+        -0.098
+      ],
+      "bbox_max": [
+        0.03,
+        0.0944,
+        0.182
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    },
+    {
+      "file": "Assets/Models/Weapons/WPN_Vector_SMG.glb",
+      "status": "PASS",
+      "triangles": 48,
+      "tri_budget": 10000,
+      "bbox_min": [
+        -0.04,
+        -0.1815,
+        -0.252
+      ],
+      "bbox_max": [
+        0.04,
+        0.1298,
+        0.468
+      ],
+      "scale_1_0": true,
+      "identity_root_rot": true,
+      "pivot_ok": true,
+      "moving_parts_ok": true,
+      "finite_ok": true,
+      "meta_ok": true,
+      "animations": 4
+    }
+  ]
+}

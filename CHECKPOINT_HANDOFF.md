@@ -1,8 +1,8 @@
 # 🚀 CHECKPOINT & HANDOFF GUIDE — DUDE CHAOS WARS (UNITY 6.3 LTS URP)
 
-> **Cập nhật lần cuối**: `2026-12-01 13:55 UTC` (`20:55 GMT+7`)  
-> **Trạng thái Repository**: Toàn bộ **Track A** (Unity 6.3 LTS Rebuild), **Track B** (`185/185` ảnh 2D sắc nét, đã xóa sạch chữ thừa, 5 gói `.zip` `< 22 MB`), và **Track C** (`107` mô hình 3D `.glb` gồm **87 mẫu gắn xương & nhúng Animation** + **đủ 20/20 mẫu Neural PBR 3D Hero `.glb`** tối ưu chuẩn Android URP) đều đã **HOÀN TẤT 100% (`0 findings`)** trên nhánh `main`.  
-> **Mục đích tài liệu này**: Giúp bất kỳ lập trình viên hoặc AI Agent nào tiếp nhận dự án **không cần đọc lại 8 file `.md` gốc (~15.000 dòng)** mà nắm được ngay 100% kiến trúc, tiến độ, hướng dẫn mở Unity 6.3 build APK, và danh sách toàn bộ API Key + giờ hồi quota.
+> **Cập nhật lần cuối**: `2026-12-03 00:18 UTC` (`07:18 GMT+7`)  
+> **Trạng thái Repository**: Toàn bộ **Track A** (Unity 6.3 LTS Rebuild), **Track B** (`185/185` ảnh kép `PNG` nền `#FFFFFF` + `WebP RGBA` tách nền flood-fill từ mép theo chuẩn `07_RENDER_VA_KIEM.md` / `08_RENDER_AND_CHECK_EN.md`, đạt **12/12 Gate `G1..G12`** & **7/7 Close-Out Gate**, kèm `render_log.jsonl` + 5 gói `.zip`), và **Track C** (`107/107` mô hình 3D `.glb` đạt chuẩn **§6 3D Asset Gate** gồm **87 mẫu gắn xương & nhúng Animation** + **20/20 mẫu Neural PBR 3D Hero `.glb`** chuẩn `+Y` up, `scale=[1,1,1]`, `bboxMin.y=0.0`, `< 40k tris`) đều đã **HOÀN TẤT 100% (`0 findings`)** trên nhánh `main`.  
+> **Mục đích tài liệu này**: Giúp bất kỳ lập trình viên hoặc AI Agent nào tiếp nhận dự án **không cần đọc lại bộ file `.md` gốc (~16.000 dòng)** mà nắm được ngay 100% kiến trúc, tiến độ, hướng dẫn mở Unity 6.3 build APK, và danh sách toàn bộ API Key + giờ hồi quota.
 
 ---
 
@@ -11,15 +11,15 @@
 | Hạng mục (Track) | Tài liệu gốc tương ứng | Tiến độ | Trạng thái & Vị trí File |
 | :--- | :--- | :---: | :--- |
 | **Track A — Full Unity 6.3 LTS (`6000.3.28f1`) URP Android Rebuild (P0 → P11)** | [`01_PROMPT_REBIULD.md`](file:///home/antigravity/bottelegram-devbuinhat/game/01_PROMPT_REBIULD.md) | **100% (`HOÀN TẤT`)** | `22` `.asmdef`, `166` file C# (`0 warnings, 0 errors`), `196` `.asset` (`48` súng, `18` xe, `59` trang bị, `25` shop, `20` nhiệm vụ cốt truyện, `12` quận = `2.29 km²`), `5` scenes trong `Assets/Scenes/`, `1065/1065` unit tests PASS. |
-| **Track B — Render, Nâng Cấp Độ Nét & Xóa Chữ Thừa 185/185 Ảnh 2D (Bước 1 → Bước 5)** | [`00_PROMPT_TONG.md`](file:///home/antigravity/bottelegram-devbuinhat/game/00_PROMPT_TONG.md) + `02`..`06` | **100% (`185/185 KEEP`)** | Đã render + re-render sắc nét bằng FLUX, quét OCR xóa sạch chữ thừa trên biển hiệu/cột trụ, kiểm định `REDO=0, MISSING=0` và đóng gói nhẹ (`< 22 MB/gói`) trong [`renders/buoc_01/`](file:///home/antigravity/bottelegram-devbuinhat/game/renders/buoc_01) → [`renders/buoc_05/`](file:///home/antigravity/bottelegram-devbuinhat/game/renders/buoc_05) cùng [`buoc_01.zip`](file:///home/antigravity/bottelegram-devbuinhat/game/buoc_01.zip) → [`buoc_05.zip`](file:///home/antigravity/bottelegram-devbuinhat/game/buoc_05.zip). |
-| **Track C — Render 3D `.glb` + Gắn Xương (Rigging) + Animation Nhân vật / Xe / Súng / Đồ vật** | [`production/3D_AND_ANIMATION_MANIFEST.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/3D_AND_ANIMATION_MANIFEST.json) | **100% (`107 FILE .GLB`)** | • **87 file `.glb` (glTF 2.0) đã gắn xương & nhúng sẵn Animation** tại [`Assets/Models/`](file:///home/antigravity/bottelegram-devbuinhat/game/Assets/Models) (`5` nhân vật 19 xương × 19 clip, `18` xe × 6 clip, `48` vũ khí × 4 clip, `16` đồ vật tương tác × 3 clip).<br>• **Đủ 20/20 file Neural PBR 3D Hero `.glb`** (`0.87–2.7 MB/mẫu`, tối ưu chuẩn mobile URP) tại [`Assets/Models/AI_Hero_Trellis2/`](file:///home/antigravity/bottelegram-devbuinhat/game/Assets/Models/AI_Hero_Trellis2).<br>• **185 Prompt 3D + Animation** trong [`production/3D_AND_ANIMATION_MANIFEST.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/3D_AND_ANIMATION_MANIFEST.json) + Notebook **Google Colab Free T4 GPU** tại [`Tools/colab/DudeChaos_3D_Animation_Colab.ipynb`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/colab/DudeChaos_3D_Animation_Colab.ipynb). |
+| **Track B — Render Kép `PNG` + `RGBA WebP` & Kiểm Định 12 Gate (`G1..G12`) cho 185/185 Ảnh** | [`00_PROMPT_TONG.md`](file:///home/antigravity/bottelegram-devbuinhat/game/00_PROMPT_TONG.md) + `02`..`08` | **100% (`185/185 PASS`, `12/12 Gate`, `7/7 Close-Out`)** | • **185 bản gốc `PNG` nền `#FFFFFF`** tại [`renders_png/buoc_01/`](file:///home/antigravity/bottelegram-devbuinhat/game/renders_png/buoc_01) → [`renders_png/buoc_05/`](file:///home/antigravity/bottelegram-devbuinhat/game/renders_png/buoc_05).<br>• **185 bản giao `WebP RGBA` (`alpha=True`, tách nền flood-fill từ mép + khử viền halo)** tại [`renders/buoc_01/`](file:///home/antigravity/bottelegram-devbuinhat/game/renders/buoc_01) → [`renders/buoc_05/`](file:///home/antigravity/bottelegram-devbuinhat/game/renders/buoc_05) và 5 gói phẳng [`buoc_01.zip`](file:///home/antigravity/bottelegram-devbuinhat/game/buoc_01.zip) → [`buoc_05.zip`](file:///home/antigravity/bottelegram-devbuinhat/game/buoc_05.zip).<br>• Nhật ký bắt buộc [`render_log.jsonl`](file:///home/antigravity/bottelegram-devbuinhat/game/render_log.jsonl) + báo cáo [`production/GATE_07_REPORT.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/GATE_07_REPORT.json). |
+| **Track C — Render 3D `.glb` + Rigging + Animation + Chuẩn Hóa §6 3D Asset Gate** | [`07_RENDER_VA_KIEM.md`](file:///home/antigravity/bottelegram-devbuinhat/game/07_RENDER_VA_KIEM.md) (§6) + [`production/3D_AND_ANIMATION_MANIFEST.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/3D_AND_ANIMATION_MANIFEST.json) | **100% (`107/107 PASS`)** | • **87 file `.glb` (glTF 2.0) gắn xương & nhúng sẵn Animation** tại [`Assets/Models/`](file:///home/antigravity/bottelegram-devbuinhat/game/Assets/Models) (`5` nhân vật 19 xương × 19 clip, `18` xe × 6 clip, `48` vũ khí × 4 clip, `16` đồ vật tương tác × 3 clip).<br>• **20/20 file Neural PBR 3D Hero `.glb`** chuẩn hóa `+Y` up, `scale=[1,1,1]`, `bboxMin.y=0.0`, tỉ lệ mét thật 1:1, `< 40.000 tris` tại [`Assets/Models/AI_Hero_Trellis2/`](file:///home/antigravity/bottelegram-devbuinhat/game/Assets/Models/AI_Hero_Trellis2) ([`GATE_07_3D_REPORT.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/GATE_07_3D_REPORT.json)).<br>• Notebook **Google Colab Free T4 GPU** (đã fix idempotent `TripoSR` + `Hunyuan3D-2mini`) tại [`Tools/colab/DudeChaos_3D_Animation_Colab.ipynb`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/colab/DudeChaos_3D_Animation_Colab.ipynb). |
 
 ---
 
-## 🗂️ 2. TÓM TẮT TOÀN BỘ TÀI LIỆU (ĐỂ KHÔNG PHẢI ĐỌC LẠI 8 FILE GỐC)
+## 🗂️ 2. TÓM TẮT TOÀN BỘ TÀI LIỆU (ĐỂ KHÔNG PHẢI ĐỌC LẠI BỘ FILE GỐC)
 
 > [!IMPORTANT]
-> **Quy tắc bất khả xâm phạm**: Tuyệt đối **KHÔNG** chỉnh sửa 8 file `.md` gốc ở thư mục gốc (`00_PROMPT_TONG.md` đến `06_PROMPT_buoc5_chi_tiet_noi_that.md` và `README.md`). Kiểm tra bằng `git diff 0*.md README.md` phải luôn trống.
+> **Quy tắc bất khả xâm phạm**: Tuyệt đối **KHÔNG** chỉnh sửa các file `.md` đặc tả gốc ở thư mục gốc (`00_PROMPT_TONG.md` đến `08_RENDER_AND_CHECK_EN.md` và `README.md`). Kiểm tra bằng `git diff 0*.md README.md` phải luôn trống.
 
 1. **[`00_PROMPT_TONG.md`](file:///home/antigravity/bottelegram-devbuinhat/game/00_PROMPT_TONG.md)** & **[`02`](file:///home/antigravity/bottelegram-devbuinhat/game/02_PROMPT_buoc1_nhan_vat_va_phuong_tien.md)..[`06`](file:///home/antigravity/bottelegram-devbuinhat/game/06_PROMPT_buoc5_chi_tiet_noi_that.md)**:
    - Quy định 185 hạng mục hình ảnh chia làm 5 bước tuần tự:
@@ -28,10 +28,12 @@
      - **Bước 3 (`30` ảnh)**: 8 đạo cụ phố/quân sự (`375..405`, `469..473`), 1 texture sương mù (`455`), 21 sprite sheet hiệu ứng nổ/lửa/khói/nước (`413..466`).
      - **Bước 4 (`10` ảnh)**: UI khung kính vỡ (`518`), vết nứt (`521`), bầu trời đêm (`534`), logo chữ đỏ viền crôm `"DUDE CHAOS WARS"` (`536`), nền menu (`537`), 2 splash studio (`540, 541`), bản đồ tổng (`553`), sơ đồ 12 quận (`573`), mặt đường nhựa (`577`).
      - **Bước 5 (`42` ảnh)**: 17 đạo cụ công trình/vỉa hè/vết lốp/camera UAV (`593..710`) + 25 góc nhìn buồng lái thứ nhất & nội thất tòa nhà (`700..728`).
-   - Toàn bộ 185 mục đã được trích xuất chuẩn xác vào [`production/IMAGE_MANIFEST_185.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/IMAGE_MANIFEST_185.json) và **đã hoàn thành 100% (`185/185 KEEP`)**.
-2. **[`01_PROMPT_REBIULD.md`](file:///home/antigravity/bottelegram-devbuinhat/game/01_PROMPT_REBIULD.md)**:
+   - Toàn bộ 185 mục đã được trích xuất chuẩn xác vào [`production/IMAGE_MANIFEST_185.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/IMAGE_MANIFEST_185.json) và **đã hoàn thành 100% (`185/185 PASS`)**.
+2. **[`07_RENDER_VA_KIEM.md`](file:///home/antigravity/bottelegram-devbuinhat/game/07_RENDER_VA_KIEM.md)** & **[`08_RENDER_AND_CHECK_EN.md`](file:///home/antigravity/bottelegram-devbuinhat/game/08_RENDER_AND_CHECK_EN.md)**:
+   - Quy trình render, tách nền flood-fill từ mép (`renders_png/` + `renders/*.webp` RGBA), ghi `render_log.jsonl`, tự kiểm 12 cổng `G1..G12`, cổng đóng gói `7/7`, và cổng tài sản 3D (§6). Được kiểm định tự động bằng [`Tools/art/verify_07_gates.py`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/art/verify_07_gates.py) và [`Tools/art/verify_3d_assets.py`](file:///home/antigravity/bottelegram-devbuinhat/game/Tools/art/verify_3d_assets.py).
+3. **[`01_PROMPT_REBIULD.md`](file:///home/antigravity/bottelegram-devbuinhat/game/01_PROMPT_REBIULD.md)**:
    - Thiết kế kỹ thuật Unity 6.3 LTS (`6000.3.28f1`), URP `17.3.0`, Android IL2CPP ARM64, 22 assembly (`Assets/Scripts/DudeChaos.*.asmdef`), 196 ScriptableObject `.asset`, 5 Scene (`Boot`, `MainMenu`, `Settings`, `World`, `Interior_Sandbox`). **Đã hoàn thành 100%**.
-3. **[`production/3D_AND_ANIMATION_MANIFEST.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/3D_AND_ANIMATION_MANIFEST.json)**:
+4. **[`production/3D_AND_ANIMATION_MANIFEST.json`](file:///home/antigravity/bottelegram-devbuinhat/game/production/3D_AND_ANIMATION_MANIFEST.json)**:
    - Chứa đầy đủ **185 đặc tả Prompt 3D + Xương (Skeleton/Nodes) + Danh sách Animation Clips** cho từng mục từ `001` đến `745`, cùng danh sách **Top 20 Hero 3D Assets** ưu tiên chạy Neural Image-to-3D (`TRELLIS.2` / `Hunyuan3D-2`).
 
 ---
@@ -131,7 +133,7 @@ python3 -c 'import re, pathlib; text = pathlib.Path("CHECKPOINT_HANDOFF.md").rea
 
 ## ✅ 6. CÁC LỆNH KIỂM ĐỊNH CHẤT LƯỢNG (VERIFICATION GATES)
 
-Trước khi commit hoặc push bất kỳ thay đổi nào, luôn chạy bộ 6 lệnh kiểm định sau (tất cả phải báo `0 findings` / `PASSED`):
+Trước khi commit hoặc push bất kỳ thay đổi nào, luôn chạy bộ 8 lệnh kiểm định sau (tất cả phải báo `0 findings` / `PASS`):
 
 ```bash
 # 1. Kiểm tra kiến trúc Unity, .asmdef, .meta GUID, .asset YAML, và 5 Scene
@@ -151,4 +153,11 @@ python3 Tools/audit/check_editor_syntax.py
 
 # 6. Kiểm tra nghiêm ngặt toàn bộ 185/185 ảnh render (Bước 1 -> Bước 5)
 python3 Tools/art/review_images.py renders --strict
+
+# 7. Kiểm tra 12 Cổng G1..G12 + Cổng Đóng Gói 7/7 theo 07_RENDER_VA_KIEM.md
+python3 Tools/art/verify_07_gates.py
+
+# 8. Kiểm tra Cổng Tài Sản 3D (§6) trên toàn bộ 107 file .glb trong Assets/Models/
+python3 Tools/art/verify_3d_assets.py
 ```
+
