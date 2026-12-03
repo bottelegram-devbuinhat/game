@@ -38,12 +38,45 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 1;
+  outline: none;
 }
 
 #game-canvas-container canvas {
   display: block;
   width: 100%;
   height: 100%;
+  outline: none;
+}
+
+#mouse-lock-badge {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  background: rgba(245, 176, 39, 0.95);
+  color: #0b0e13;
+  border: 1px solid #ffd166;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+
+#mouse-lock-badge.locked {
+  background: rgba(16, 24, 34, 0.78);
+  color: #a7f3d0;
+  border-color: rgba(46, 196, 182, 0.55);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+#mouse-lock-badge.hidden {
+  display: none;
 }
 
 /* First-person cockpit RGBA overlay */

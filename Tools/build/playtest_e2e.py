@@ -91,25 +91,34 @@ def main() -> int:
             f"Started={diag1['started']}, Mission='{diag1['mission']['title']}', Anim={diag1['player']['currentAnim']}",
         )
 
-        # 3. Walk & Sprint Movement + Skeletal Animation Transition
+        # 3. Walk & Sprint Movement (WASD + Vietnamese Telex IME 'ư' + Mouse-Look Rotation)
         pos_before = (diag1["player"]["x"], diag1["player"]["z"])
+        yaw_before = page.evaluate("() => window.__DUDE_GAME__.yaw")
+        page.mouse.move(640, 360)
+        page.mouse.down(button="right")
+        page.mouse.move(780, 350, steps=5)
         page.keyboard.down("ShiftLeft")
-        page.keyboard.down("KeyW")
+        # Simulate Vietnamese Telex 'ư' key event as well as KeyW
+        page.evaluate("() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ư', code: '' }))")
         page.evaluate("() => window.__DUDE_GAME__.stepSimulation(0.05, 18)")
         diag_run = page.evaluate("() => window.__DUDE_GAME__.getDiagnostics()")
-        page.keyboard.up("KeyW")
+        yaw_after = page.evaluate("() => window.__DUDE_GAME__.yaw")
+        page.evaluate("() => window.dispatchEvent(new KeyboardEvent('keyup', { key: 'ư', code: '' }))")
         page.keyboard.up("ShiftLeft")
+        page.mouse.up(button="right")
         moved_dist = (
             (diag_run["player"]["x"] - pos_before[0]) ** 2
             + (diag_run["player"]["z"] - pos_before[1]) ** 2
         ) ** 0.5
         record(
-            "03_sprint_movement_and_rig_anim",
-            moved_dist > 5.0 and diag_run["player"]["currentAnim"] in ("Sprint_Cycle", "Run_Cycle"),
-            f"Moved {moved_dist:.2f}m, SkeletalAnim={diag_run['player']['currentAnim']}",
+            "03_sprint_telex_ime_and_mouse_look",
+            moved_dist > 5.0
+            and abs(yaw_after - yaw_before) > 0.05
+            and diag_run["player"]["currentAnim"] in ("Sprint_Cycle", "Run_Cycle"),
+            f"Moved {moved_dist:.2f}m (Telex 'ư' OK), MouseYawDelta={abs(yaw_after - yaw_before):.2f}rad, Anim={diag_run['player']['currentAnim']}",
         )
 
-        # 4. Weapon Switch (AK Rifle), Shooting Explosive Barrel & Wanted Police Escalation
+        # 4. Weapon Switch (Textured AK Rifle + 1P/ADS Colored 3D Gun Viewmodel), Shooting Hazard Barrel & Wanted
         barrels_before = diag_run["world"]["intactBarrels"]
         page.evaluate(
             """() => {
@@ -119,12 +128,14 @@ def main() -> int:
                 g.teleportPlayer(b.x, b.z + 11);
                 g.yaw = 0;
                 g.pitch = 0.08;
-                g.stepSimulation(0.04, 2);
+                g.aimingADS = true;
+                g.stepSimulation(0.04, 4);
             }"""
         )
         page.keyboard.press("KeyK")
         page.evaluate("() => window.__DUDE_GAME__.stepSimulation(0.03, 4)")
         page.screenshot(path=str(SCREENSHOT_DIR / "playtest_02_combat_explosion.png"))
+        page.evaluate("() => { window.__DUDE_GAME__.aimingADS = false; }")
         diag_combat = page.evaluate("() => window.__DUDE_GAME__.getDiagnostics()")
         record(
             "04_ak_rifle_fire_explosion_and_wanted",

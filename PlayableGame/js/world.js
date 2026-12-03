@@ -9,6 +9,7 @@ export class OpenWorldBuilder {
     this.explosiveBarrels = [];  // { mesh, x, z, alive }
     this.atms = [];              // { mesh, x, z, cooldown }
     this.ammoCrates = [];        // { mesh, x, z, cooldown }
+    this.lootPickups = [];       // { mesh, ring, x, z, kind, weaponId, cooldown }
     this.interiorMarkers = [];   // { info, mesh }
     this.missionBeacon = null;
     this.roadTexture = this.createAsphaltTexture();
@@ -356,70 +357,205 @@ export class OpenWorldBuilder {
     }
   }
 
+  enhancePropMaterials(root, primaryHex = null, accentHex = null) {
+    let idx = 0;
+    root.traverse((n) => {
+      if (!n.isMesh) return;
+      n.castShadow = true;
+      n.receiveShadow = true;
+      if (n.geometry && !n.geometry.attributes.normal) {
+        n.geometry.computeVertexNormals();
+      }
+      const hasVertexColors = Boolean(n.geometry?.attributes?.color);
+      if (primaryHex) {
+        const chosen = idx % 2 === 0 ? primaryHex : (accentHex || primaryHex);
+        n.material = new THREE.MeshStandardMaterial({
+          color: new THREE.Color(chosen),
+          roughness: 0.42,
+          metalness: 0.28,
+        });
+      } else if (n.material) {
+        const mats = Array.isArray(n.material) ? n.material : [n.material];
+        for (const m of mats) {
+          if (hasVertexColors) m.vertexColors = true;
+          if (typeof m.metalness === "number") m.metalness = Math.min(m.metalness, 0.32);
+          if (typeof m.roughness === "number") m.roughness = Math.max(m.roughness, 0.3);
+          m.needsUpdate = true;
+        }
+      }
+      idx++;
+    });
+  }
+
   populateInteractiveProps() {
-    // Spawn Red Explosive Barrels around Downtown intersections & Military Base
+    // 1. Bright Hazard Red & Yellow Explosive Barrels
     const barrelCoords = [
-      [18, -14], [-22, 16], [42, -12], [-58, -42],
+      [14, -12], [-18, 16], [42, -12], [-58, -42],
       [62, 18], [95, -20], [585, 1195], [610, 1195], [1075, 680],
     ];
-    const barrelUrl = this.data.props?.explosive_barrel;
     for (const [x, z] of barrelCoords) {
-      const fallback = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.48, 0.48, 1.25, 14),
-        new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.45, metalness: 0.35 })
+      const grp = new THREE.Group();
+      const drum = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.48, 0.48, 1.28, 16),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.36, metalness: 0.25 })
       );
-      fallback.position.set(x, 0.625, z);
-      fallback.castShadow = true;
-      this.scene.add(fallback);
-      const record = { mesh: fallback, x, z, alive: true };
-      this.explosiveBarrels.push(record);
+      drum.position.y = 0.64;
+      drum.castShadow = true;
+      grp.add(drum);
 
-      if (barrelUrl) {
-        this.loader.load(barrelUrl, (gltf) => {
-          if (!record.alive) return;
-          const m = gltf.scene;
-          m.position.set(x, 0, z);
-          this.scene.remove(record.mesh);
-          this.scene.add(m);
-          record.mesh = m;
-        });
-      }
+      const stripe = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.5, 0.5, 0.26, 16),
+        new THREE.MeshStandardMaterial({
+          color: 0xfacc15,
+          emissive: 0xca8a04,
+          emissiveIntensity: 0.25,
+          roughness: 0.35,
+        })
+      );
+      stripe.position.y = 0.68;
+      grp.add(stripe);
+
+      const lid = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.5, 0.5, 0.08, 16),
+        new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.5, roughness: 0.4 })
+      );
+      lid.position.y = 1.28;
+      grp.add(lid);
+
+      grp.position.set(x, 0, z);
+      this.scene.add(grp);
+      this.explosiveBarrels.push({ mesh: grp, x, z, alive: true });
     }
 
-    // Spawn ATMs (rob for instant cash)
-    const atmCoords = [[-14, -18], [26, 28], [-92, 14], [142, 138]];
-    const atmUrl = this.data.props?.atm;
+    // 2. Vivid Cyan Banking ATMs with Glowing Emerald Screen
+    const atmCoords = [[-12, -16], [26, 28], [-92, 14], [142, 138]];
     for (const [x, z] of atmCoords) {
-      const box = new THREE.Mesh(
-        new THREE.BoxGeometry(0.9, 1.9, 0.8),
-        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4 })
+      const grp = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 1.95, 0.82),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.32, metalness: 0.25 })
       );
-      box.position.set(x, 0.95, z);
-      box.castShadow = true;
-      this.scene.add(box);
-      const rec = { mesh: box, x, z, cooldown: 0 };
-      this.atms.push(rec);
-      if (atmUrl) {
-        this.loader.load(atmUrl, (gltf) => {
-          const m = gltf.scene;
-          m.position.set(x, 0, z);
-          this.scene.remove(rec.mesh);
-          this.scene.add(m);
-          rec.mesh = m;
-        });
+      body.position.y = 0.975;
+      body.castShadow = true;
+      grp.add(body);
+
+      const screen = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.62, 0.46),
+        new THREE.MeshBasicMaterial({ color: 0x10b981 })
+      );
+      screen.position.set(0, 1.32, 0.42);
+      grp.add(screen);
+
+      const topper = new THREE.Mesh(
+        new THREE.BoxGeometry(1.0, 0.24, 0.88),
+        new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+      );
+      topper.position.y = 2.04;
+      grp.add(topper);
+
+      grp.position.set(x, 0, z);
+      this.scene.add(grp);
+      this.atms.push({ mesh: grp, x, z, cooldown: 0 });
+    }
+
+    // 3. Colorful Rotating Street Loot Pickups (Weapons, Medkits, Armor, Cash)
+    const pickups = [
+      { x: -6, z: 16, kind: "weapon", weaponId: "wpn_ak_rifle", color: 0xf97316 },
+      { x: 10, z: -4, kind: "weapon", weaponId: "wpn_combat_shotgun", color: 0xef4444 },
+      { x: -16, z: -6, kind: "weapon", weaponId: "wpn_rocket_launcher", color: 0xeab308 },
+      { x: 20, z: 18, kind: "weapon", weaponId: "wpn_minigun", color: 0xa855f7 },
+      { x: -4, z: -18, kind: "health", color: 0x22c55e },
+      { x: 16, z: 4, kind: "armor", color: 0x38bdf8 },
+      { x: -24, z: 8, kind: "cash", color: 0x10b981 },
+    ];
+    for (const p of pickups) {
+      const grp = new THREE.Group();
+      if (p.kind === "health") {
+        const box = new THREE.Mesh(
+          new THREE.BoxGeometry(0.75, 0.55, 0.55),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 })
+        );
+        const cross = new THREE.Mesh(
+          new THREE.BoxGeometry(0.45, 0.6, 0.58),
+          new THREE.MeshBasicMaterial({ color: 0xef4444 })
+        );
+        grp.add(box, cross);
+      } else if (p.kind === "armor") {
+        const vest = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.48, 0),
+          new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x0284c7, emissiveIntensity: 0.35, roughness: 0.25 })
+        );
+        grp.add(vest);
+      } else if (p.kind === "cash") {
+        const stack = new THREE.Mesh(
+          new THREE.BoxGeometry(0.75, 0.35, 0.48),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.3, roughness: 0.35 })
+        );
+        grp.add(stack);
+      } else {
+        const crate = new THREE.Mesh(
+          new THREE.BoxGeometry(0.95, 0.42, 0.52),
+          new THREE.MeshStandardMaterial({ color: p.color, emissive: p.color, emissiveIntensity: 0.22, roughness: 0.32 })
+        );
+        const barrel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.08, 0.08, 1.15, 8),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 })
+        );
+        barrel.rotation.z = Math.PI / 2;
+        barrel.position.y = 0.26;
+        grp.add(crate, barrel);
+      }
+      grp.position.set(p.x, 0.95, p.z);
+      this.scene.add(grp);
+
+      const ring = new THREE.Mesh(
+        new THREE.RingGeometry(0.65, 0.95, 20),
+        new THREE.MeshBasicMaterial({ color: p.color, side: THREE.DoubleSide, transparent: true, opacity: 0.75 })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      ring.position.set(p.x, 0.08, p.z);
+      this.scene.add(ring);
+
+      this.lootPickups.push({
+        mesh: grp,
+        ring,
+        x: p.x,
+        z: p.z,
+        kind: p.kind,
+        weaponId: p.weaponId || null,
+        cooldown: 0,
+      });
+    }
+
+    // 4. Streetlights & Colorful Cafe Umbrellas along Downtown Boulevard
+    for (const z of [-60, -20, 20, 60]) {
+      for (const side of [-9.8, 9.8]) {
+        const pole = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.1, 0.14, 6.2, 6),
+          new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.4 })
+        );
+        pole.position.set(side, 3.1, z);
+        const bulb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a })
+        );
+        bulb.position.set(side > 0 ? side - 0.8 : side + 0.8, 6.1, z);
+        this.scene.add(pole, bulb);
       }
     }
 
-    // Spawn UAV Control Station prop in Downtown Plaza
+    // 5. Textured Hero Props (UAV Station & Cafe Table with computed normals)
     if (this.data.props?.uav_station) {
       this.loader.load(this.data.props.uav_station, (gltf) => {
+        this.enhancePropMaterials(gltf.scene);
         gltf.scene.position.set(-8, 0, -10);
         this.scene.add(gltf.scene);
       });
     }
     if (this.data.props?.cafe_table) {
       this.loader.load(this.data.props.cafe_table, (gltf) => {
-        gltf.scene.position.set(-32, 0, -22);
+        this.enhancePropMaterials(gltf.scene);
+        gltf.scene.position.set(-28, 0, -20);
         this.scene.add(gltf.scene);
       });
     }

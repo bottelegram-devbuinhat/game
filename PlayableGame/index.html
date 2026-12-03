@@ -17,7 +17,12 @@
 </head>
 <body>
   <!-- 3D WebGL Viewport -->
-  <main id="game-canvas-container" aria-label="3D Open World Viewport"></main>
+  <main id="game-canvas-container" tabindex="0" aria-label="3D Open World Viewport"></main>
+
+  <!-- Mouse Pointer Lock Status Pill -->
+  <button id="mouse-lock-badge" type="button" class="hidden">
+    🔓 NHẤP VÀO MÀN HÌNH HOẶC NHẤN [L] ĐỂ KHÓA CHUỘT XOAY GÓC NHÌN 360°
+  </button>
 
   <!-- First-Person RGBA Vehicle Cockpit Overlay -->
   <div id="cockpit-overlay">
@@ -65,16 +70,16 @@
 
     <aside class="menu-controls-card" aria-label="Controls Guide">
       <h2>Bảng Điều Khiển Nhanh</h2>
-      <div class="key-row"><span>Di chuyển / Lái xe</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
-      <div class="key-row"><span>Chạy nước rút / Phanh tay</span><span><kbd>Shift</kbd> / <kbd>Space</kbd></span></div>
-      <div class="key-row"><span>Ngắm &amp; Bắn vũ khí</span><span><kbd>Chuột Trái</kbd> / <kbd>K</kbd></span></div>
-      <div class="key-row"><span>Lên / Xuống xe / Cướp ATM</span><span><kbd>E</kbd></span></div>
+      <div class="key-row"><span>Di chuyển / Lái xe</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑↓←→</kbd></span></div>
+      <div class="key-row"><span>Khóa / Mở khóa chuột 360°</span><span><kbd>Nhấp màn hình</kbd> / <kbd>L</kbd> / <kbd>ESC</kbd></span></div>
+      <div class="key-row"><span>Bắn / Ngắm Zoom (ADS)</span><span><kbd>Chuột Trái</kbd> / <kbd>Chuột Phải</kbd></span></div>
+      <div class="key-row"><span>Chạy nhanh / Nhảy / Phanh</span><span><kbd>Shift</kbd> / <kbd>Space</kbd></span></div>
+      <div class="key-row"><span>Lên / Xuống xe / Hack ATM</span><span><kbd>E</kbd></span></div>
       <div class="key-row"><span>Vào Tòa nhà / Cận chiến</span><span><kbd>F</kbd></span></div>
-      <div class="key-row"><span>Đổi góc nhìn 3D / Buồng lái 1P</span><span><kbd>V</kbd></span></div>
+      <div class="key-row"><span>Đổi góc nhìn 3P / Buồng lái 1P</span><span><kbd>V</kbd></span></div>
       <div class="key-row"><span>Nạp đạn / Đổi súng nhanh</span><span><kbd>R</kbd> / <kbd>1</kbd>-<kbd>8</kbd></span></div>
       <div class="key-row"><span>Kho 48 Súng &amp; Gọi 18 Xe</span><span><kbd>Tab</kbd></span></div>
-      <div class="key-row"><span>Bản đồ 12 Quận &amp; Dịch chuyển</span><span><kbd>M</kbd></span></div>
-      <div class="key-row"><span>UAV Không kích / Nhảy Emote</span><span><kbd>U</kbd> / <kbd>B</kbd></span></div>
+      <div class="key-row"><span>Bản đồ 12 Quận / UAV</span><span><kbd>M</kbd> / <kbd>U</kbd></span></div>
     </aside>
   </section>
 
